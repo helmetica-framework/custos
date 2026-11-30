@@ -5,12 +5,12 @@
 * xref:explanations/templating.adoc[Templating]
 * xref:explanations/where-the-secret-lands.adoc[Where the Secret lands]
 * xref:explanations/gathering.adoc[When a gather runs]
-* xref:explanations/architecture.adoc[explanations/architecture.adoc]
+* xref:explanations/architecture.adoc[Architecture]
 * xref:explanations/code-structure.adoc[Code structure]
 
 .How-tos
 * xref:how-tos/install.adoc[Install and try it]
-* xref:how-tos/develop.adoc[how-tos/develop.adoc]
+* xref:how-tos/develop.adoc[Develop]
 
 .References
-* xref:references/configuration.adoc[references/configuration.adoc]
+* xref:references/configuration.adoc[Configuration]
