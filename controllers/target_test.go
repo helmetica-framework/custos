@@ -256,9 +256,8 @@ func TestCleanupTargetSecret_EmptyStatusIsNotAnError(t *testing.T) {
 	require.NoError(t, m.cleanupTargetSecret(context.Background(), credentialConfig(1)))
 }
 
-// A credentials Secret is usually loaded as environment variables, so the keys
-// are uppercased however the CredentialConfig spelled them.
-func TestApplyTargetSecret_UppercasesTheKeys(t *testing.T) {
+// Keys keep the casing the CredentialConfig spelled them with.
+func TestApplyTargetSecret_PreservesTheKeys(t *testing.T) {
 	m, c := newManager(credentialConfig(1))
 	ctx := context.Background()
 
@@ -270,10 +269,10 @@ func TestApplyTargetSecret_UppercasesTheKeys(t *testing.T) {
 	require.NoError(t, c.Get(ctx, targetKey("tenant"), got))
 
 	assert.Equal(t, map[string][]byte{
-		"HOST":    []byte("postgres-poc-rw"),
-		"DB_NAME": []byte("poc"),
+		"host":    []byte("postgres-poc-rw"),
+		"db_name": []byte("poc"),
 		"URL":     []byte("postgres://x"),
-	}, got.Data, "an already uppercase key is left exactly as it is")
+	}, got.Data, "each key is left exactly as it is")
 }
 
 func TestTargetSecretName_PrefixPlusClaimKindHash(t *testing.T) {

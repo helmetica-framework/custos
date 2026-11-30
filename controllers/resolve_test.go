@@ -361,19 +361,15 @@ func TestTemplateContext_MetadataOutranksAMappingKey(t *testing.T) {
 	assert.Equal(t, "postgres-poc", ctx["ClaimName"])
 }
 
-// Uppercasing happens on the way into the target Secret, so two keys that
-// differ only in case would land on one and one credential would vanish. That
-// has to fail before a Job runs, not after.
-func TestValidate_RejectsKeysThatCollideWhenUppercased(t *testing.T) {
+// Keys keep the casing from the definition, so two keys that differ only in
+// case are two separate credentials.
+func TestValidate_AcceptsKeysThatDifferOnlyInCase(t *testing.T) {
 	mapping := map[string]custosv1.ValueSource{
 		"host": {Source: custosv1.SourceConst, Value: "a"},
 		"HOST": {Source: custosv1.SourceConst, Value: "b"},
 	}
 
-	err := validate(mapping, true)
-
-	require.Error(t, err)
-	assert.Contains(t, err.Error(), "HOST")
+	require.NoError(t, validate(mapping, true))
 }
 
 // Keys that are merely different are not a collision, however similar.
