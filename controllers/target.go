@@ -4,7 +4,6 @@ import (
 	"context"
 	"crypto/sha256"
 	"fmt"
-	"strings"
 
 	corev1 "k8s.io/api/core/v1"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
@@ -39,16 +38,15 @@ func controllerRef(credentialConfig *custosv1.CredentialConfig) *metav1ac.OwnerR
 	}
 }
 
-// formatData uppercases the keys, because a credentials Secret is usually
-// loaded as environment variables however the CredentialConfig spelled them.
-func formatData(data map[string]string) map[string][]byte {
-	upper := make(map[string][]byte, len(data))
+// convertData converts map[string]string to map[string][]byte
+func convertData(data map[string]string) map[string][]byte {
+	converted := make(map[string][]byte, len(data))
 
 	for k, v := range data {
-		upper[strings.ToUpper(k)] = []byte(v)
+		converted[k] = []byte(v)
 	}
 
-	return upper
+	return converted
 }
 
 // targetSecretName is a prefix plus a hash of the claim's group and kind, so
@@ -117,7 +115,7 @@ func (r *CredentialConfigManager) applyTargetSecret(
 	secret := corev1ac.Secret(name, ns).
 		WithType(corev1.SecretTypeOpaque).
 		WithLabels(ownershipLabels(credentialConfig)).
-		WithData(formatData(data))
+		WithData(convertData(data))
 
 	if local {
 		secret.WithOwnerReferences(controllerRef(credentialConfig))
