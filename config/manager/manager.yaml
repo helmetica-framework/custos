@@ -28,6 +28,7 @@ metadata:
 spec:
   selector:
     matchLabels:
+      app.kubernetes.io/name: custos
       control-plane: controller-manager
   replicas: 1
   template:
